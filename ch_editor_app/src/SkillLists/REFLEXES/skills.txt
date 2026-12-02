@@ -1,0 +1,7 @@
+Archery
+Drive/Pilot1
+Drive/Pilot2
+Handguns
+Heavy weapons
+Shoulder arms
+Sleight of hand

@@ -1,0 +1,88 @@
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import { useState } from 'react'
+import { HashRouter, Routes, Route} from 'react-router-dom';
+import { saveAs } from 'file-saver';
+import './CSS/index.css'
+
+import CEditor1 from './editors/CEditor1.jsx';
+import CEditor2 from './editors/CEditor2.jsx';
+import Sidebar from './staticElements/Sidebar.jsx';
+import Navbar from './staticElements/Navbar.jsx';
+
+function App(){
+
+  window.onbeforeunload = function() {
+  return "";
+  };
+
+  const [character, setChar] = useState({
+    stats: {
+      name: '',
+      player: '',
+      wounds: [false,false,false,false,false,
+              false,false,false,false,false],
+      btm: 0,
+
+      head: 0, torso: 0, r_arm: 0, l_arm: 0, r_leg: 0, l_leg: 0,
+
+      bd: 0, wil: 0,
+      dex: 0, ref: 0,
+      kno: 0, emp: 0,
+
+      bdS: {}, wilS: {},
+      dexS: {}, refS: {},
+      knoS: {}, empS: {},
+
+      speed: 0,
+      carry: 0,
+      luck: [false,false,false],
+
+      cyberware: '',
+      inventory: '',
+
+      md: [false,false]
+    },
+
+    hacking: {
+      deck: '',
+      hw: [0,0],
+      programs: '',
+      md: [false]
+    },
+
+    version: 'v1.3'
+    
+  });
+
+  const saveFunc = () => {
+    var filename = 'character.json';
+    if(character.stats['name'] !== '')
+      filename = character.stats['name']+'.json';
+
+    var jdwfile = JSON.stringify(character);
+    var blob = new Blob([jdwfile], {
+        type: "text/json;charset=utf-8;",
+    });
+    saveAs(blob, filename);
+  }
+
+  return(
+  <div className='main-row'>
+    <Sidebar saveFunc={saveFunc} loadFunc={setChar}/>
+    <div className='col'>
+      <HashRouter>
+        <Navbar />
+        <div className='wrapper'>
+          <Routes>
+            <Route path='/page1' element={<CEditor1 values={character['stats']} updateFunc={setChar}/>}/>
+            <Route path='/page2' element={<CEditor2 values={character['hacking']} updateFunc={setChar}/>}/>
+          </Routes>
+        </div>
+      </HashRouter>
+    </div>
+  </div>
+  )
+}
+
+export default App;

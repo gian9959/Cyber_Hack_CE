@@ -1,0 +1,7 @@
+Athletics 
+Evasion 
+Martial art1
+Martial art2
+Melee weapon1
+Melee weapon2
+Stealth

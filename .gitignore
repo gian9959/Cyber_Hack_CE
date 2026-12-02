@@ -1,0 +1,23 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+ch_editor_app/node_modules
+ch_editor_app/.pnp
+ch_editor_app/.pnp.js
+
+# testing
+ch_editor_app/coverage
+
+# production
+ch_editor_app/build
+
+# misc
+.DS_Store
+ch_editor_app/.env.local
+ch_editor_app/.env.development.local
+ch_editor_app/.env.test.local
+ch_editor_app/.env.production.local
+
+ch_editor_app/npm-debug.log*
+ch_editor_app/yarn-debug.log*
+ch_editor_app/yarn-error.log*
