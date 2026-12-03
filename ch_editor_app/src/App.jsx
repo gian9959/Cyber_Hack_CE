@@ -59,7 +59,7 @@ function App(){
       md: [false, false]
     },
 
-    version: 'v1.3'
+    version: 'v1.4'
     
   });
 
@@ -68,6 +68,7 @@ function App(){
     if(character.stats['name'] !== '')
       filename = character.stats['name']+'.json';
 
+    character.version = "v1.4";
     var jdwfile = JSON.stringify(character);
     var blob = new Blob([jdwfile], {
         type: "text/json;charset=utf-8;",
