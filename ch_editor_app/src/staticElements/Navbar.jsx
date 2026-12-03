@@ -3,7 +3,7 @@ import { useEffect } from "react";
 
 function Navbar() {
 
-    const ids = ['link1', 'link2'];
+    const ids = ['link1', 'link2', 'link3'];
 
     useEffect(() => {
       //Runs only on the first render
@@ -26,6 +26,9 @@ function Navbar() {
         </Link>
         <Link to="/page2">
           <button id='link2' onClick={() => setActive(1)} className="nav-buttons">HACKING</button>
+        </Link>
+        <Link to="/page3">
+          <button id='link3' onClick={() => setActive(2)} className="nav-buttons">NOTES</button>
         </Link>
         <div className="line"></div>
       </div>

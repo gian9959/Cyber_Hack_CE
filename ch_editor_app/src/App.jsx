@@ -7,6 +7,7 @@ import './CSS/index.css'
 
 import CEditor1 from './editors/CEditor1.jsx';
 import CEditor2 from './editors/CEditor2.jsx';
+import CEditor3 from './editors/CEditor3.jsx';
 import Sidebar from './staticElements/Sidebar.jsx';
 import Navbar from './staticElements/Navbar.jsx';
 
@@ -51,6 +52,12 @@ function App(){
       md: [false]
     },
 
+    notes: {
+      note1: '',
+      note2: '',
+      md: [false, false]
+    },
+
     version: 'v1.3'
     
   });
@@ -77,6 +84,7 @@ function App(){
           <Routes>
             <Route path='/page1' element={<CEditor1 values={character['stats']} updateFunc={setChar}/>}/>
             <Route path='/page2' element={<CEditor2 values={character['hacking']} updateFunc={setChar}/>}/>
+            <Route path='/page3' element={<CEditor3 values={character['notes']} updateFunc={setChar}/>}/>
           </Routes>
         </div>
       </HashRouter>
