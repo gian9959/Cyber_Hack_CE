@@ -1,6 +1,6 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import { useState } from 'react'
+import { useState, useRef } from 'react'
 import { HashRouter, Routes, Route} from 'react-router-dom';
 import { saveAs } from 'file-saver';
 import './CSS/index.css'
@@ -10,6 +10,7 @@ import CEditor2 from './editors/CEditor2.jsx';
 import CEditor3 from './editors/CEditor3.jsx';
 import Sidebar from './staticElements/Sidebar.jsx';
 import Navbar from './staticElements/Navbar.jsx';
+import DiceModal from './staticElements/DiceModal.jsx';
 
 function App(){
 
@@ -74,15 +75,40 @@ function App(){
     saveAs(blob, filename);
   }
 
+  const diceRef = useRef(null);
+  const [diceRes, setDiceRes] = useState({ title: "", text: "" });
+
+  const rollFunc = (titles, mods) => {
+    const rand = Math.floor(Math.random() * 10) + 1;
+    if (!titles) {
+      setDiceRes({ title: "D10:", text: String(rand) });
+    } else {
+      const a = Number(mods[0]);
+      const b = Number(mods[1]);
+      setDiceRes({
+        title: `${titles[0]}(${titles[1]}):`,
+        text: `${rand} + ${a} + ${b} = ${rand + a + b}`
+      });
+    }
+    showModal();
+  };
+
+  const showModal = () => {
+    if (diceRef.current && !diceRef.current.open) {
+      diceRef.current.showModal();
+    }
+  }
+
   return(
   <div className='main-row'>
-    <Sidebar saveFunc={saveFunc} loadFunc={setChar}/>
+    <DiceModal ref={diceRef} result={diceRes} />
+    <Sidebar saveFunc={saveFunc} loadFunc={setChar} rollFunc={rollFunc}/>
     <div className='col'>
       <HashRouter>
         <Navbar />
         <div className='wrapper'>
           <Routes>
-            <Route path='/page1' element={<CEditor1 values={character['stats']} updateFunc={setChar}/>}/>
+            <Route path='/page1' element={<CEditor1 values={character['stats']} updateFunc={setChar} rollFunc={rollFunc}/>}/>
             <Route path='/page2' element={<CEditor2 values={character['hacking']} updateFunc={setChar}/>}/>
             <Route path='/page3' element={<CEditor3 values={character['notes']} updateFunc={setChar}/>}/>
           </Routes>

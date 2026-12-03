@@ -160,6 +160,47 @@ line {
   stroke-width: 0.2vw;
 }
 
+.dice-button {
+    border-radius: 5px;
+    height: 2vw;
+    margin-top: auto;
+    font-size: 1vw;
+}
+
+.dice-modal {
+    border: none;
+    border-radius: 12px;
+    background: #1e1e1e;
+    width: fit-content;
+    min-width: 20vw;
+    min-height: 20vh;
+}
+
+.dice-modal::backdrop {
+    background: rgba(0, 0, 0, 0.6);
+}
+
+.dice-modal-content {
+    text-align: center;
+}
+
+.dice-result {
+    color: white;
+    font-size: 2vw;
+    margin-bottom: 2vh;
+    margin-top: 2vh;
+}
+
+.dice-result strong {
+    font-weight: bold;
+}
+
+.modal-button {
+    width: 5vw;
+    height: 5vh;
+    font-size: 1.5vw;
+}
+
 .table-header {
     padding-top: 0.5vh;
     padding-bottom: 0.5vh;
@@ -178,7 +219,7 @@ line {
 }
 
 .difficult-table {
-    margin-top: auto;
+    margin-top: 1vh;
 }
 
 .ping-table {
@@ -473,6 +514,14 @@ line {
 
 .skill-dot:checked {
     background-color: black;
+}
+
+.skill-link {
+    cursor: pointer;
+}
+
+.skill-link:hover {
+    text-decoration: underline;
 }
 
 .wounds-grid {

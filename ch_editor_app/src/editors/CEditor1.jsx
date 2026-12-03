@@ -13,6 +13,12 @@ function CEditor1(props) {
       });
     }
 
+    const rollSkill = (statID, skillID, stat, skill) => {
+      let titles = [statID, skillID];
+      let mods = [stat, skill];
+      props.rollFunc(titles, mods);
+    }
+
     return (
       <div className="CEditor1">
         <Name title='NAME' id="name" row={1} col={1} colEnd={3} updateFunc={updateStats} value={props.values['name']}/>
@@ -29,14 +35,14 @@ function CEditor1(props) {
         </div>
 
         <div className='stat-grid'>
-          <Statblock stat='BODY' id='bd' row={1} col={1} updateFunc={updateStats} values={[props.values['bd'], props.values['bdS']]}/>
-          <Statblock stat='WILLPOWER' id='wil' row={1} col={2} updateFunc={updateStats} values={[props.values['wil'], props.values['wilS']]}/>
+          <Statblock stat='BODY' id='bd' row={1} col={1} updateFunc={updateStats} rollFunc={rollSkill} values={[props.values['bd'], props.values['bdS']]}/>
+          <Statblock stat='WILLPOWER' id='wil' row={1} col={2} updateFunc={updateStats} rollFunc={rollSkill} values={[props.values['wil'], props.values['wilS']]}/>
 
-          <Statblock stat='DEXTERITY' id='dex' row={2} col={1} updateFunc={updateStats} values={[props.values['dex'], props.values['dexS']]}/>
-          <Statblock stat='REFLEXES' id='ref' row={2} col={2} updateFunc={updateStats} values={[props.values['ref'], props.values['refS']]}/>
+          <Statblock stat='DEXTERITY' id='dex' row={2} col={1} updateFunc={updateStats} rollFunc={rollSkill} values={[props.values['dex'], props.values['dexS']]}/>
+          <Statblock stat='REFLEXES' id='ref' row={2} col={2} updateFunc={updateStats} rollFunc={rollSkill} values={[props.values['ref'], props.values['refS']]}/>
 
-          <Statblock stat='KNOWLEDGE' id='kno' row={3} col={1} updateFunc={updateStats} values={[props.values['kno'], props.values['knoS']]}/>
-          <Statblock stat='EMPATHY' id='emp' row={3} col={2} updateFunc={updateStats} values={[props.values['emp'], props.values['empS']]}/>
+          <Statblock stat='KNOWLEDGE' id='kno' row={3} col={1} updateFunc={updateStats} rollFunc={rollSkill} values={[props.values['kno'], props.values['knoS']]}/>
+          <Statblock stat='EMPATHY' id='emp' row={3} col={2} updateFunc={updateStats} rollFunc={rollSkill} values={[props.values['emp'], props.values['empS']]}/>
         </div>
 
         <div className='other-grid'>

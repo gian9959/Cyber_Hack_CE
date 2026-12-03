@@ -23,12 +23,18 @@ function Sidebar(props) {
       document.getElementById('fileInput').click();
     }
 
+    const roll = () => {
+      props.rollFunc();
+    }
+
     return (
       <div className="Sidebar">
         <img id='Banner' src={banner} alt="banner"/>
         <button className='custom-button save-buttons' onClick={() => save()}>SAVE</button>
         <button className='custom-button save-buttons' onClick={() => fakeClick()}>LOAD</button>
         <input id='fileInput' className='hidden' type='file' onChange={() => load()}/>
+
+        <button className='custom-button dice-button' onClick={() => roll()}>ROLL D10</button>
         
         <table className='difficult-table'>
           <tbody>

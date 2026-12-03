@@ -35,6 +35,10 @@ function Statblock(props) {
       props.updateFunc(props.id + 'S', { ...props.values[1], [skillId]: value });
     }
 
+    const roll = (skillId, skillStat) => {
+      props.rollFunc(props.stat, skillId, props.values[0], skillStat);
+    }
+
     return (
       <div className="Statblock col" style={position}>
           <h2 className="white-title">{props.stat}</h2>
@@ -42,7 +46,7 @@ function Statblock(props) {
             <input className="stat-input" value={props.values[0]} onChange={(e) => update(props.id, e.target.value)} type="number" />
             <div className="skill-container col">
               {skills.map((skill, i) => (
-                <Skill key={i} name={skill} value={props.values[1][skill]} updateFunc={updateSkill}/>
+                <Skill key={i} name={skill} value={props.values[1][skill]} updateFunc={updateSkill} rollFunc={roll}/>
               ))}
             </div>
           </div>
