@@ -7,9 +7,9 @@ function Luck(props) {
   }
 
   const update = (i, value) => {
-      let ar = props.value.slice();
-      ar[i] = value;
-      props.updateFunc("luck", value);
+    let ar = props.value.slice();
+    ar[i] = value;
+    props.updateFunc('luck', ar);
   }
   
     return (
