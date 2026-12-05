@@ -167,10 +167,15 @@ line {
     font-size: 1vw;
 }
 
+.history-button {
+    border-radius: 5px;
+    height: 2vw;
+    font-size: 1vw;
+}
+
 .dice-modal {
-    border: none;
-    border-radius: 12px;
-    background: #1e1e1e;
+    border: 0.2vw solid black;
+    background: white;
     width: fit-content;
     min-width: 20vw;
     min-height: 20vh;
@@ -184,8 +189,22 @@ line {
     text-align: center;
 }
 
+.history-modal-content {
+    text-align: start;
+}
+
+.history-modal-list {
+    max-height: 20vh;
+    overflow-y: scroll;
+}
+
+.history-modal-list li {
+    font-size: 1vw;
+    margin: 0.5vw;
+}
+
 .dice-result {
-    color: white;
+    color: black;
     font-size: 2vw;
     margin-bottom: 2vh;
     margin-top: 2vh;
@@ -195,10 +214,17 @@ line {
     font-weight: bold;
 }
 
+.history-title {
+    color: black;
+    font-size: 2vw;
+}
+
 .modal-button {
-    width: 5vw;
+    min-width: 5vw;
     height: 5vh;
     font-size: 1.5vw;
+    border-radius: 5px;
+    margin-top: 1vh;
 }
 
 .table-header {

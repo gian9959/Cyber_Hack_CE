@@ -27,6 +27,10 @@ function Sidebar(props) {
       props.rollFunc();
     }
 
+    const history = () => {
+      props.histFunc();
+    }
+
     return (
       <div className="Sidebar">
         <img id='Banner' src={banner} alt="banner"/>
@@ -35,6 +39,7 @@ function Sidebar(props) {
         <input id='fileInput' className='hidden' type='file' onChange={() => load()}/>
 
         <button className='custom-button dice-button' onClick={() => roll()}>ROLL D10</button>
+        <button className='custom-button history-button' onClick={() => history()}>SHOW HISTORY</button>
         
         <table className='difficult-table'>
           <tbody>

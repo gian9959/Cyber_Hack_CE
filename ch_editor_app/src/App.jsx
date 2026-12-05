@@ -11,6 +11,7 @@ import CEditor3 from './editors/CEditor3.jsx';
 import Sidebar from './staticElements/Sidebar.jsx';
 import Navbar from './staticElements/Navbar.jsx';
 import DiceModal from './staticElements/DiceModal.jsx';
+import HistoryModal from './staticElements/HistoryModal.jsx';
 
 function App(){
 
@@ -77,20 +78,25 @@ function App(){
   }
 
   const diceRef = useRef(null);
+  const histRef = useRef(null);
   const [diceRes, setDiceRes] = useState({ title: "", text: "" });
+  const [diceHistory, setDiceHist] = useState([]);
 
   const rollFunc = (titles, mods) => {
     const rand = Math.floor(Math.random() * 10) + 1;
+    let entry;
     if (!titles) {
-      setDiceRes({ title: "D10:", text: String(rand) });
+      entry = { title: "D10:", text: String(rand) };
     } else {
       const a = Number(mods[0]);
       const b = Number(mods[1]);
-      setDiceRes({
+      entry = {
         title: `${titles[0]}(${titles[1]}):`,
-        text: `${rand} + ${a} + ${b} = ${rand + a + b}`
-      });
+        text: `${rand} + (${a} + ${b}) = ${rand + a + b}`
+      };
     }
+    setDiceRes(entry);
+    setDiceHist(h => [entry, ...h]);
     showModal();
   };
 
@@ -100,10 +106,21 @@ function App(){
     }
   }
 
+  const showHistory = () => {
+     if (histRef.current && !histRef.current.open) {
+      histRef.current.showModal();
+    }
+  }
+
+  const resetHistory = () => {
+     setDiceHist([]);
+  }
+
   return(
   <div className='main-row'>
     <DiceModal ref={diceRef} result={diceRes} />
-    <Sidebar saveFunc={saveFunc} loadFunc={setChar} rollFunc={rollFunc}/>
+    <HistoryModal ref={histRef} results={diceHistory} resetFunc={resetHistory}/>
+    <Sidebar saveFunc={saveFunc} loadFunc={setChar} rollFunc={rollFunc} histFunc={showHistory}/>
     <div className='col'>
       <HashRouter>
         <Navbar />
